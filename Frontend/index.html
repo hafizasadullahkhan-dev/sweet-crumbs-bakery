@@ -16,12 +16,17 @@
         <a href="#home" class="logo" style="text-decoration: none;">
             <i class="fa-solid fa-cake-candles"></i> Sweet Crumbs
         </a>
-        <ul class="nav-links">
+        
+        <!-- Mobile Menu Button -->
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <ul class="nav-links" id="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#menu">Menu</a></li>
             <li><a href="#about">Our Story</a></li>
             <li><a href="#contact" class="btn-nav">Contact Us</a></li>
-            <!-- Cart Icon moved here -->
             <li>
                 <div class="cart-icon" id="cart-btn">
                     <i class="fa-solid fa-cart-shopping"></i>
@@ -47,9 +52,8 @@
             <h2>Our Signature Treats</h2>
             <p>Handcrafted daily for the ultimate indulgence.</p>
         </div>
-        
         <div id="product-grid" class="product-grid">
-            <div class="loading-spinner" id="loading"></div>
+            <div class="loading-spinner" id="loading">Loading delicious treats...</div>
         </div>
     </section>
 
@@ -73,27 +77,18 @@
                 <h2>Get in Touch</h2>
                 <p>Have a custom cake request or want to place a large order? Send us a message!</p>
                 <div class="info-item"><i class="fa-solid fa-location-dot"></i> 123 Bakery Lane, Foodie City</div>
-                
-                <!-- FIXED PHONE LINK -->
                 <a href="tel:+923447550794" class="info-item">
                     <i class="fa-solid fa-phone"></i> +92 344 7550794
                 </a>
-                <!-- FIXED EMAIL LINK -->
                 <a href="mailto:hafizasadullahkhan1122@gmail.com" class="info-item">
                     <i class="fa-solid fa-envelope"></i> hafizasadullahkhan1122@gmail.com
                 </a>
             </div>
             <div class="contact-form">
                 <form id="contactForm">
-                    <div class="input-group">
-                        <input type="text" placeholder="Your Name" required id="name">
-                    </div>
-                    <div class="input-group">
-                        <input type="email" placeholder="Your Email" required id="email">
-                    </div>
-                    <div class="input-group">
-                        <textarea placeholder="Your Message" rows="5" required id="message"></textarea>
-                    </div>
+                    <div class="input-group"><input type="text" placeholder="Your Name" required id="name"></div>
+                    <div class="input-group"><input type="email" placeholder="Your Email" required id="email"></div>
+                    <div class="input-group"><textarea placeholder="Your Message" rows="5" required id="message"></textarea></div>
                     <button type="submit" class="btn-primary">Send Message</button>
                 </form>
             </div>
@@ -107,13 +102,10 @@
             <p>Don't just take our word for it!</p>
         </div>
         
-        <!-- Add Review Form -->
         <div class="add-review-form">
             <h3>Leave a Review</h3>
             <form id="reviewForm">
-                <div class="input-group">
-                    <input type="text" id="reviewName" placeholder="Your Name" required>
-                </div>
+                <div class="input-group"><input type="text" id="reviewName" placeholder="Your Name" required></div>
                 <div class="input-group">
                     <select id="reviewStars" required>
                         <option value="" disabled selected>Select Rating</option>
@@ -122,14 +114,11 @@
                         <option value="3">⭐⭐⭐ (3/5)</option>
                     </select>
                 </div>
-                <div class="input-group">
-                    <textarea id="reviewText" placeholder="Write your review..." rows="3" required></textarea>
-                </div>
+                <div class="input-group"><textarea id="reviewText" placeholder="Write your review..." rows="3" required></textarea></div>
                 <button type="submit" class="btn-primary">Submit Review</button>
             </form>
         </div>
 
-        <!-- Grid where reviews will show -->
         <div class="reviews-grid" id="reviews-grid-container">
             <!-- Static Reviews -->
             <div class="review-card">
@@ -188,10 +177,12 @@
             </form>
         </div>
     </div>
+
     <!-- TOAST NOTIFICATION -->
     <div id="toast" class="toast">
         <i class="fa-solid fa-circle-check"></i> <span id="toast-msg">Item added to cart!</span>
     </div>
+    
     <script src="js/main.js"></script>
 </body>
 </html>

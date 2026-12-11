@@ -1,8 +1,8 @@
-// Naya Code (Aapka Live Link)
+// ==========================================
+// API URLs (Live Backend)
 const API_URL = 'https://sweet-crumbs-bakery.hostless.app/api/menu';
 const ORDER_URL = 'https://sweet-crumbs-bakery.hostless.app/api/orders';
 
-// ==========================================
 // APNA WHATSAPP NUMBER YAHAN DALEIN
 const MY_WHATSAPP_NUMBER = "923447550794"; 
 // ==========================================
@@ -21,6 +21,24 @@ const cartTotal = document.getElementById('cart-total');
 const checkoutModal = document.getElementById('checkout-modal');
 const checkoutTotal = document.getElementById('checkout-total');
 
+// Mobile Menu Elements
+const mobileMenuBtn = document.getElementById('mobile-menu');
+const navLinks = document.getElementById('nav-links');
+
+// ==========================================
+// MOBILE MENU TOGGLE
+// ==========================================
+mobileMenuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+// Close mobile menu when a link is clicked
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+    });
+});
+
 // ==========================================
 // 1. FETCH & DISPLAY MENU
 // ==========================================
@@ -31,7 +49,7 @@ const fetchMenu = async () => {
         loadingElement.style.display = 'none';
         displayProducts(result.data);
     } catch (error) {
-        loadingElement.innerHTML = `<span style="color: red;">Failed to load menu.</span>`;
+        loadingElement.innerHTML = `<span style="color: red;">Failed to load menu. Please check connection.</span>`;
     }
 };
 
@@ -42,11 +60,9 @@ const displayProducts = (products) => {
             <div class="product-info">
                 <h3 class="product-title">${product.name}</h3>
                 <p class="product-desc">${product.description}</p>
-                <!-- Price aur Amount yahan show ho raha hai -->
                 <span class="product-price">$${product.price.toFixed(2)}</span>
                 <span class="product-unit">${product.unit}</span>
                 
-                <!-- Sirf simple Add to Cart Button -->
                 <button class="add-to-cart" onclick="addToCart('${product._id}', '${product.name}', ${product.price}, '${product.image}')">
                     <i class="fa-solid fa-cart-plus"></i> Add to Cart
                 </button>
@@ -56,23 +72,19 @@ const displayProducts = (products) => {
 };
 
 // ==========================================
-// 2. CART LOGIC (Toast & + / - Counter inside Cart)
+// 2. CART LOGIC
 // ==========================================
 window.addToCart = (id, name, price, image) => {
     const existingItem = cart.find(item => item.productId === id);
-    
     if (existingItem) {
-        existingItem.quantity += 1; // Agar pehle se hai toh 1 barha do
+        existingItem.quantity += 1;
     } else {
         cart.push({ productId: id, name: name, price: price, image: image, quantity: 1 });
     }
-    
     updateCartUI();
     showToast(`${name} added to cart!`);
-    // Side panel apne aap nahi khulega, user ko disturb nahi hoga
 };
 
-// Toast Notification
 function showToast(message) {
     const toast = document.getElementById('toast');
     const toastMsg = document.getElementById('toast-msg');
@@ -88,21 +100,17 @@ const updateCartUI = () => {
     const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
     cartCount.innerText = totalItems;
 
-    // Cart Sidebar ke andar + aur - ka counter lagaya gaya hai
     cartItemsContainer.innerHTML = cart.map(item => `
         <div class="cart-item">
             <img src="images/${item.image}" class="cart-item-img" onerror="this.src='https://via.placeholder.com/60'">
             <div class="cart-item-details">
                 <h4>${item.name}</h4>
                 <p>$${item.price.toFixed(2)}</p>
-                
-                <!-- Counter (+ / -) inside Cart -->
                 <div class="cart-item-qty">
                     <button onclick="updateCartQty('${item.productId}', -1)">-</button>
                     <span>${item.quantity}</span>
                     <button onclick="updateCartQty('${item.productId}', 1)">+</button>
                 </div>
-                
             </div>
             <button class="remove-item" onclick="removeFromCart('${item.productId}')">
                 <i class="fa-solid fa-trash"></i>
@@ -115,15 +123,11 @@ const updateCartUI = () => {
     checkoutTotal.innerText = totalAmount.toFixed(2);
 };
 
-// Cart ke andar quantity barhane/ghatane ka function
 window.updateCartQty = (id, change) => {
     const item = cart.find(item => item.productId === id);
     if (item) {
         item.quantity += change;
-        // Agar quantity 0 ho jaye toh item cart se remove kar dein
-        if (item.quantity <= 0) {
-            cart = cart.filter(i => i.productId !== id);
-        }
+        if (item.quantity <= 0) { cart = cart.filter(i => i.productId !== id); }
         updateCartUI();
     }
 };
@@ -134,18 +138,16 @@ window.removeFromCart = (id) => {
 };
 
 // ==========================================
-// 3. CART OPEN/CLOSE UI
+// 3. CART OPEN/CLOSE
 // ==========================================
 document.getElementById('cart-btn').addEventListener('click', () => {
     cartSidebar.classList.add('active'); 
     cartOverlay.classList.add('active');
 });
-
 const closeCart = () => {
     cartSidebar.classList.remove('active'); 
     cartOverlay.classList.remove('active');
 };
-
 document.getElementById('close-cart').addEventListener('click', closeCart);
 cartOverlay.addEventListener('click', closeCart);
 
@@ -157,7 +159,6 @@ document.getElementById('checkout-btn').addEventListener('click', () => {
     closeCart();
     checkoutModal.classList.add('active');
 });
-
 document.getElementById('close-checkout').addEventListener('click', () => {
     checkoutModal.classList.remove('active');
 });
@@ -175,9 +176,7 @@ document.getElementById('order-form').addEventListener('submit', async (e) => {
     btn.disabled = true;
 
     const orderData = {
-        customerName: name, 
-        phone: phone, 
-        address: address,
+        customerName: name, phone: phone, address: address,
         items: cart.map(item => ({ productId: item.productId, quantity: item.quantity })),
         totalAmount: totalAmount
     };
@@ -204,11 +203,11 @@ document.getElementById('order-form').addEventListener('submit', async (e) => {
             checkoutModal.classList.remove('active');
             e.target.reset();
         } else {
-            alert('Failed to place order.');
+            alert('Failed to place order. Please try again.');
         }
     } catch (error) {
         console.error(error);
-        alert('Server error. Make sure backend is running.');
+        alert('Server error. Please check your connection.');
     } finally {
         btn.innerHTML = 'Place Order';
         btn.disabled = false;

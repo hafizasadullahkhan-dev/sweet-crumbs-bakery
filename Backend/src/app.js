@@ -1,5 +1,5 @@
 const express = require('express');
-const cors = require('cors'); // Yeh sirf ek baar aayega
+const cors = require('cors'); 
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const mongoSanitize = require('@exortek/express-mongo-sanitize');
@@ -14,12 +14,13 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
-// 1. BODY PARSER
+// 1. BODY PARSER (Payload limit for security)
 app.use(express.json({ limit: '10kb' }));
 
 // 2. SECURITY HEADERS
 app.use(helmet());
-// Express 5 Fix: Make req.query writable for sanitization middleware
+
+// 3. EXPRESS 5 FIX & DATA SANITIZATION
 app.use((req, res, next) => {
     if (req.query) {
         Object.defineProperty(req, 'query', {
@@ -31,22 +32,23 @@ app.use((req, res, next) => {
     }
     next();
 });
-
-app.use(mongoSanitize());
-app.use(xss());
-// 3. DATA SANITIZATION
 app.use(mongoSanitize());
 app.use(xss());
 
-// 4. CORS (Temporary Simple Fix for local development)
-app.use(cors());
+// 4. CORS (Production Ready)
+app.use(cors({
+    origin: process.env.FRONTEND_URL || 'http://localhost:5500',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true
+}));
 
-// 5. RATE LIMITING (Uncomment this later for production)
-// const limiter = rateLimit({
-//     windowMs: 15 * 60 * 1000, 
-//     max: 100 
-// });
-// app.use('/api', limiter); 
+// 5. RATE LIMITING (Ab isko on kar diya hai taaki DDoS attack na ho)
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 100, // Limit each IP to 100 requests per windowMs
+    message: 'Too many requests from this IP, please try again after 15 minutes.'
+});
+app.use('/api', limiter); 
 
 // 6. ROUTES
 app.use('/api/menu', menuRoutes);
