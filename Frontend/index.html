@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Crumbs Bakery | Artisan Bakes</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧁</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sticky Navigation -->
+    <nav class="navbar">
+        <a href="#home" class="logo" style="text-decoration: none;">
+            <i class="fa-solid fa-cake-candles"></i> Sweet Crumbs
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#contact" class="btn-nav">Contact Us</a></li>
+            <!-- Cart Icon moved here -->
+            <li>
+                <div class="cart-icon" id="cart-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="fade-in">Baked with Love,<br>Served with Joy.</h1>
+            <p class="fade-in delay-1">Discover our artisan selection of cakes, pastries, and cookies crafted from premium ingredients.</p>
+            <a href="#menu" class="btn-primary fade-in delay-2">Explore Menu</a>
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-header">
+            <h2>Our Signature Treats</h2>
+            <p>Handcrafted daily for the ultimate indulgence.</p>
+        </div>
+        
+        <div id="product-grid" class="product-grid">
+            <div class="loading-spinner" id="loading"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2>Our Story</h2>
+            <p>At Sweet Crumbs, we believe every bite should be a memory. Started in 2026, our passion for baking has grown into a mission to deliver happiness to your doorstep. We use only the finest, locally sourced ingredients to ensure every cake and cookie is a masterpiece.</p>
+            <div class="features">
+                <div class="feature-item"><i class="fa-solid fa-leaf"></i> 100% Organic</div>
+                <div class="feature-item"><i class="fa-solid fa-truck-fast"></i> Fresh Delivery</div>
+                <div class="feature-item"><i class="fa-solid fa-award"></i> Award Winning</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p>Have a custom cake request or want to place a large order? Send us a message!</p>
+                <div class="info-item"><i class="fa-solid fa-location-dot"></i> 123 Bakery Lane, Foodie City</div>
+                
+                <!-- FIXED PHONE LINK -->
+                <a href="tel:+923447550794" class="info-item">
+                    <i class="fa-solid fa-phone"></i> +92 344 7550794
+                </a>
+                <!-- FIXED EMAIL LINK -->
+                <a href="mailto:hafizasadullahkhan1122@gmail.com" class="info-item">
+                    <i class="fa-solid fa-envelope"></i> hafizasadullahkhan1122@gmail.com
+                </a>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="input-group">
+                        <input type="text" placeholder="Your Name" required id="name">
+                    </div>
+                    <div class="input-group">
+                        <input type="email" placeholder="Your Email" required id="email">
+                    </div>
+                    <div class="input-group">
+                        <textarea placeholder="Your Message" rows="5" required id="message"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <div class="section-header">
+            <h2>What Our Customers Say</h2>
+            <p>Don't just take our word for it!</p>
+        </div>
+        
+        <!-- Add Review Form -->
+        <div class="add-review-form">
+            <h3>Leave a Review</h3>
+            <form id="reviewForm">
+                <div class="input-group">
+                    <input type="text" id="reviewName" placeholder="Your Name" required>
+                </div>
+                <div class="input-group">
+                    <select id="reviewStars" required>
+                        <option value="" disabled selected>Select Rating</option>
+                        <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                        <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                        <option value="3">⭐⭐⭐ (3/5)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <textarea id="reviewText" placeholder="Write your review..." rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Submit Review</button>
+            </form>
+        </div>
+
+        <!-- Grid where reviews will show -->
+        <div class="reviews-grid" id="reviews-grid-container">
+            <!-- Static Reviews -->
+            <div class="review-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"The chocolate fudge cake was absolutely heavenly! It was the star of our party. Highly recommend Sweet Crumbs."</p>
+                <h4>- Sarah Johnson</h4>
+            </div>
+            <div class="review-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"Best brownies in town. So fudgy and rich. The delivery was on time and the packaging was beautiful."</p>
+                <h4>- Ali Khan</h4>
+            </div>
+            <div class="review-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                <p>"I ordered custom cupcakes for my daughter's birthday. They looked amazing and tasted even better!"</p>
+                <h4>- Emily Davis</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="socials">
+            <a href="https://instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://twitter.com/" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+        <p>&copy; 2026 Sweet Crumbs Bakery. All rights reserved.</p>
+    </footer>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <h3>Total: $<span id="cart-total">0.00</span></h3>
+            <button class="btn-primary" id="checkout-btn" style="width:100%;">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-content">
+            <button id="close-checkout"><i class="fa-solid fa-xmark"></i></button>
+            <h2>Shipping Details</h2>
+            <form id="order-form">
+                <div class="input-group"><input type="text" id="cust-name" placeholder="Full Name" required></div>
+                <div class="input-group"><input type="tel" id="cust-phone" placeholder="Phone Number" required></div>
+                <div class="input-group"><textarea id="cust-address" placeholder="Delivery Address" rows="3" required></textarea></div>
+                <h3 style="margin: 15px 0;">Order Total: $<span id="checkout-total">0.00</span></h3>
+                <button type="submit" class="btn-primary" id="place-order-btn" style="width:100%;">Place Order</button>
+            </form>
+        </div>
+    </div>
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i> <span id="toast-msg">Item added to cart!</span>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
