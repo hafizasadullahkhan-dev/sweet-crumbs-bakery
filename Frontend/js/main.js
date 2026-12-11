@@ -1,5 +1,6 @@
-const API_URL = 'http://localhost:5000/api/menu';
-const ORDER_URL = 'http://localhost:5000/api/orders';
+// Naya Code (Aapka Live Link)
+const API_URL = 'https://sweet-crumbs-bakery.hostless.app/api/menu';
+const ORDER_URL = 'https://sweet-crumbs-bakery.hostless.app/api/orders';
 
 // ==========================================
 // APNA WHATSAPP NUMBER YAHAN DALEIN
