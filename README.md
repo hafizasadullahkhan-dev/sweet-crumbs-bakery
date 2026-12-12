@@ -3,7 +3,7 @@
 A visually stunning, fully responsive, and production-ready bakery e-commerce web application. Built with pure Vanilla JavaScript on the frontend and a secure Node.js/Express backend, this project features dynamic product fetching, a smart cart system, and seamless WhatsApp checkout integration.
 
 ## 🌐 Live Links
-- 🖥️ **Live Website:** [https://sweet-crumbs-bakery.vercel.app](https://sweet-crumbs-bakery.vercel.app)
+- 🖥️ **Live Website:** [https://sweet-crumbs-bakery-chi.vercel.app/](https://sweet-crumbs-bakery.vercel.app)
 - ⚙️ **Backend API Base URL:** [https://sweet-crumbs-bakery.hostless.app](https://sweet-crumbs-bakery.hostless.app)
 - 📦 **Products Endpoint:** [https://sweet-crumbs-bakery.hostless.app/api/menu](https://sweet-crumbs-bakery.hostless.app/api/menu)
 
@@ -54,7 +54,7 @@ Sweet-Crumbs-Bakery/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/hafizaasadullahkhan-dev/sweet-crumbs-bakery.git
+git clone https://github.com/hafizasadullahkhan-dev/sweet-crumbs-bakery
 cd sweet-crumbs-bakery
 ```
 
@@ -69,7 +69,7 @@ npm install
 # Create a .env file in the Backend folder and add:
 # PORT=5000
 # MONGO_URI=your_mongodb_atlas_connection_string
-# FRONTEND_URL=http://127.0.0.1:5500
+# FRONTEND_URL=https://sweet-crumbs-bakery-chi.vercel.app/
 
 # Seed the database with initial bakery items
 node seeder.js
@@ -89,4 +89,4 @@ npm run dev
    ```
 
 ---
-*Developed with ❤️ by [Hafiz Asadullah Khan](https://github.com/hafizaasadullahkhan-dev)*
+*Developed with ❤️ by [Hafiz Asadullah Khan](https://github.com/hafizasadullahkhan-dev)*
