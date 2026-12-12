@@ -8,8 +8,8 @@ A visually stunning, fully responsive, and production-ready bakery e-commerce we
 - 📦 **Products Endpoint:** [https://sweet-crumbs-bakery.hostless.app/api/menu](https://sweet-crumbs-bakery.hostless.app/api/menu)
 
 ## 📸 Project Screenshot
-*(Note: Upload your website screenshot on GitHub here)*
-![Sweet Crumbs Bakery Screenshot](YAHAN_IMAGE_KA_LINK_DALEIN)
+<img width="1905" height="948" alt="Screenshot 2026-12-12 112815" src="https://github.com/user-attachments/assets/93ebe0f6-8555-4d33-aba7-0b676c5527cf" />
+
 
 ## ✨ Key Features
 
