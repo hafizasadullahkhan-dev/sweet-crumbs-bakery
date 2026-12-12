@@ -56,7 +56,7 @@ const fetchMenu = async () => {
 const displayProducts = (products) => {
     productGrid.innerHTML = products.map(product => `
         <div class="product-card fade-in">
-            <img src="images/${product.image}" alt="${product.name}" class="product-image" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&auto=format&fit=crop'">
+            <img src="images/${product.image}" alt="${product.name}" class="product-image" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&auto=format&fit=crop'">
             <div class="product-info">
                 <h3 class="product-title">${product.name}</h3>
                 <p class="product-desc">${product.description}</p>
@@ -102,7 +102,7 @@ const updateCartUI = () => {
 
     cartItemsContainer.innerHTML = cart.map(item => `
         <div class="cart-item">
-            <img src="images/${item.image}" class="cart-item-img" onerror="this.src='https://via.placeholder.com/60'">
+            <img src="images/${item.image}" class="cart-item-img" loading="lazy" decoding="async" onerror="this.src='https://via.placeholder.com/60'">
             <div class="cart-item-details">
                 <h4>${item.name}</h4>
                 <p>$${item.price.toFixed(2)}</p>
